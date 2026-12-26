@@ -1,0 +1,110 @@
+{
+  "id": "nnmm-weather-hourly",
+  "name": "Погода по часам",
+  "version": "0.1.2",
+  "description": "Погода по часам, Open-Meteo и MET Norway. Города, сёла и региональные уточнения, быстрые фразы.",
+  "author": "nnmm768m-hash",
+  "kind": "lua",
+  "main": "main.lua",
+  "permissions": [
+    "tools",
+    "commands",
+    "network",
+    "storage"
+  ],
+  "network_allow": [
+    "api.open-meteo.com",
+    "geocoding-api.open-meteo.com",
+    "api.met.no"
+  ],
+  "api": 1,
+  "category": "info",
+  "icon": "cloud",
+  "provides": [
+    "tools",
+    "commands"
+  ],
+  "settings": [
+    {
+      "key": "location_mode",
+      "label": "Как определять место",
+      "type": "select",
+      "options": [
+        "Город",
+        "Координаты"
+      ],
+      "default": "Город"
+    },
+    {
+      "key": "city",
+      "label": "Город (название)",
+      "type": "text",
+      "default": "Москва",
+      "hint": "Для уточнения: город, область."
+    },
+    {
+      "key": "country",
+      "label": "Код страны (необязательно)",
+      "type": "text",
+      "default": "",
+      "hint": "Например RU, DE, GB. Пусто — поиск по всему миру."
+    },
+    {
+      "key": "label",
+      "label": "Как называть место (необязательно)",
+      "type": "text",
+      "default": ""
+    },
+    {
+      "key": "latitude",
+      "label": "Широта",
+      "type": "text",
+      "default": "55.75"
+    },
+    {
+      "key": "longitude",
+      "label": "Долгота",
+      "type": "text",
+      "default": "37.62"
+    },
+    {
+      "key": "source",
+      "label": "Источник и модель прогноза",
+      "type": "select",
+      "options": [
+        "Автоматически",
+        "ECMWF IFS",
+        "DWD ICON",
+        "NOAA GFS",
+        "MET Norway (Yr)"
+      ],
+      "default": "Автоматически"
+    },
+    {
+      "key": "say_place",
+      "label": "Называть домашнее место вслух",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "fast",
+      "label": "Быстрые фразы без нейросети",
+      "type": "bool",
+      "default": true
+    },
+    {
+      "key": "met_contact",
+      "label": "MET Norway: публичный контакт приложения",
+      "type": "text",
+      "default": "",
+      "hint": "Только для MET Norway. URL проекта HTTPS или email (требование API); передаётся в User-Agent."
+    },
+    {
+      "key": "met_utc_offset",
+      "label": "MET Norway: UTC-смещение домашней точки",
+      "type": "text",
+      "default": "3",
+      "hint": "Например 3 для Москвы, 10 для Владивостока. Только для координат / домашнего места без известного часового пояса."
+    }
+  ]
+}

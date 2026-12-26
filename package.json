@@ -1,0 +1,12 @@
+{
+  "name": "yajarvis-weather-hourly-tests",
+  "version": "0.1.2",
+  "private": true,
+  "scripts": {
+    "test": "node test.cjs"
+  },
+  "devDependencies": {
+    "fengari": "0.1.4"
+  },
+  "author": "nnmm768m-hash"
+}
